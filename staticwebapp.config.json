@@ -1,0 +1,18 @@
+{
+  "routes": [
+    {
+      "route": "/api/chat",
+      "methods": ["POST", "OPTIONS"],
+      "allowedRoles": ["anonymous"],
+      "rewrite": "https://wiseman20-gke8grcjdhcgbpem.eastus-01.azurewebsites.net/api/chat"
+    }
+  ],
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/api/*"]
+  },
+  "globalHeaders": {
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin"
+  }
+}
